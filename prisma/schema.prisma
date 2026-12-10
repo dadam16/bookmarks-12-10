@@ -11,3 +11,20 @@ generator client {
 datasource db {
   provider = "mysql"
 }
+
+model Bookmark{
+  id Int @id @default(autoincrement())
+  url String
+  folderId Int?
+  folder Folder? @relation(fields: [folderId],references: [id],onDelete: SetNull,onUpdate: Cascade)
+}
+
+model Folder{
+  id Int @id @default(autoincrement())
+  name String
+  bookmarks Bookmark[]
+
+  parent Folder? @relation(fields: [parentId],references: [id],name: "parent")
+  parentId Int?
+  children Folder[] @relation(name: "parent")
+}

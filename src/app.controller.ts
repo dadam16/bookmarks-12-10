@@ -1,4 +1,4 @@
-import { Controller, Get, Render } from '@nestjs/common';
+import { Controller, Get, Param, Post, Render } from '@nestjs/common';
 import { AppService } from './app.service.js';
 
 @Controller()
@@ -9,7 +9,15 @@ export class AppController {
   @Render('index')
   getHello() {
     return {
-      title: 'My First NestJS App'
-    }
+      title: 'My First NestJS App',
+    };
+  }
+
+  @Post('/bookmarks/:bmid/addto/:folderid')
+  addBmToFolder(
+    @Param('bmid') bmid: string,
+    @Param('folderid') folderid: string,
+  ) {
+    return this.appService.addBmToFolder(Number(bmid), Number(folderid));
   }
 }
